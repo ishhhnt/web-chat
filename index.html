@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Chat Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading Chat...</div>
+  </div>
+
+  <!-- Main Chat Container -->
+  <div class="chat-container">
+    <!-- Header -->
+    <header class="chat-header">
+      <div class="header-user">
+        <div class="header-profile-photo" id="headerProfilePhoto">
+          <img id="headerProfileImg" src="" alt="Profile">
+        </div>
+        <div class="header-info">
+          <h1 id="headerUsername">@username</h1>
+          <div class="header-status">
+            <span id="typingIndicator" class="typing-indicator" style="display: none;">Someone is typing...</span>
+            <span id="connectionStatus" class="connection-status">🔗 Connected</span>
+          </div>
+        </div>
+      </div>
+      <button class="menu-btn" id="menuBtn">⋮</button>
+    </header>
+
+    <!-- Messages Container -->
+    <div class="messages-container" id="messagesContainer">
+      <!-- Messages will be dynamically added here -->
+    </div>
+
+    <!-- Message Input -->
+    <div class="input-container">
+      <button class="emoji-btn" id="emojiBtn">😊</button>
+      <input 
+        type="text" 
+        id="messageInput" 
+        placeholder="Type a message..." 
+        autocomplete="off"
+      >
+      <button id="sendBtn" class="send-btn">➤</button>
+    </div>
+    
+    <!-- Emoji Picker -->
+    <div class="emoji-picker" id="emojiPicker">
+      <div class="emoji-picker-content">
+        <div class="emoji-grid">
+          <button class="emoji-item" data-emoji="😀">😀</button>
+          <button class="emoji-item" data-emoji="😃">😃</button>
+          <button class="emoji-item" data-emoji="😄">😄</button>
+          <button class="emoji-item" data-emoji="😁">😁</button>
+          <button class="emoji-item" data-emoji="😅">😅</button>
+          <button class="emoji-item" data-emoji="😂">😂</button>
+          <button class="emoji-item" data-emoji="🤣">🤣</button>
+          <button class="emoji-item" data-emoji="😊">😊</button>
+          <button class="emoji-item" data-emoji="😇">😇</button>
+          <button class="emoji-item" data-emoji="🙂">🙂</button>
+          <button class="emoji-item" data-emoji="🙃">🙃</button>
+          <button class="emoji-item" data-emoji="😉">😉</button>
+          <button class="emoji-item" data-emoji="😌">😌</button>
+          <button class="emoji-item" data-emoji="😍">😍</button>
+          <button class="emoji-item" data-emoji="🥰">🥰</button>
+          <button class="emoji-item" data-emoji="😘">😘</button>
+          <button class="emoji-item" data-emoji="😗">😗</button>
+          <button class="emoji-item" data-emoji="😙">😙</button>
+          <button class="emoji-item" data-emoji="😚">😚</button>
+          <button class="emoji-item" data-emoji="😋">😋</button>
+          <button class="emoji-item" data-emoji="😛">😛</button>
+          <button class="emoji-item" data-emoji="😝">😝</button>
+          <button class="emoji-item" data-emoji="😜">😜</button>
+          <button class="emoji-item" data-emoji="🤪">🤪</button>
+          <button class="emoji-item" data-emoji="🤨">🤨</button>
+          <button class="emoji-item" data-emoji="🧐">🧐</button>
+          <button class="emoji-item" data-emoji="🤓">🤓</button>
+          <button class="emoji-item" data-emoji="😎">😎</button>
+          <button class="emoji-item" data-emoji="🤩">🤩</button>
+          <button class="emoji-item" data-emoji="🥳">🥳</button>
+          <button class="emoji-item" data-emoji="😏">😏</button>
+          <button class="emoji-item" data-emoji="😒">😒</button>
+          <button class="emoji-item" data-emoji="😞">😞</button>
+          <button class="emoji-item" data-emoji="😔">😔</button>
+          <button class="emoji-item" data-emoji="😟">😟</button>
+          <button class="emoji-item" data-emoji="😕">😕</button>
+          <button class="emoji-item" data-emoji="🙁">🙁</button>
+          <button class="emoji-item" data-emoji="😣">😣</button>
+          <button class="emoji-item" data-emoji="😖">😖</button>
+          <button class="emoji-item" data-emoji="😫">😫</button>
+          <button class="emoji-item" data-emoji="😩">😩</button>
+          <button class="emoji-item" data-emoji="🥺">🥺</button>
+          <button class="emoji-item" data-emoji="😢">😢</button>
+          <button class="emoji-item" data-emoji="😭">😭</button>
+          <button class="emoji-item" data-emoji="😤">😤</button>
+          <button class="emoji-item" data-emoji="😠">😠</button>
+          <button class="emoji-item" data-emoji="😡">😡</button>
+          <button class="emoji-item" data-emoji="🤬">🤬</button>
+          <button class="emoji-item" data-emoji="🤯">🤯</button>
+          <button class="emoji-item" data-emoji="😳">😳</button>
+          <button class="emoji-item" data-emoji="🥵">🥵</button>
+          <button class="emoji-item" data-emoji="🥶">🥶</button>
+          <button class="emoji-item" data-emoji="😱">😱</button>
+          <button class="emoji-item" data-emoji="😨">😨</button>
+          <button class="emoji-item" data-emoji="😰">😰</button>
+          <button class="emoji-item" data-emoji="😥">😥</button>
+          <button class="emoji-item" data-emoji="😓">😓</button>
+          <button class="emoji-item" data-emoji="🤗">🤗</button>
+          <button class="emoji-item" data-emoji="🤔">🤔</button>
+          <button class="emoji-item" data-emoji="🤭">🤭</button>
+          <button class="emoji-item" data-emoji="🤫">🤫</button>
+          <button class="emoji-item" data-emoji="🤥">🤥</button>
+          <button class="emoji-item" data-emoji="😶">😶</button>
+          <button class="emoji-item" data-emoji="😐">😐</button>
+          <button class="emoji-item" data-emoji="😑">😑</button>
+          <button class="emoji-item" data-emoji="😬">😬</button>
+          <button class="emoji-item" data-emoji="🙄">🙄</button>
+          <button class="emoji-item" data-emoji="😯">😯</button>
+          <button class="emoji-item" data-emoji="😦">😦</button>
+          <button class="emoji-item" data-emoji="😧">😧</button>
+          <button class="emoji-item" data-emoji="😮">😮</button>
+          <button class="emoji-item" data-emoji="😲">😲</button>
+          <button class="emoji-item" data-emoji="🥱">🥱</button>
+          <button class="emoji-item" data-emoji="😴">😴</button>
+          <button class="emoji-item" data-emoji="🤤">🤤</button>
+          <button class="emoji-item" data-emoji="😪">😪</button>
+          <button class="emoji-item" data-emoji="😵">😵</button>
+          <button class="emoji-item" data-emoji="🤐">🤐</button>
+          <button class="emoji-item" data-emoji="🥴">🥴</button>
+          <button class="emoji-item" data-emoji="🤢">🤢</button>
+          <button class="emoji-item" data-emoji="🤮">🤮</button>
+          <button class="emoji-item" data-emoji="🤧">🤧</button>
+          <button class="emoji-item" data-emoji="😷">😷</button>
+          <button class="emoji-item" data-emoji="🤒">🤒</button>
+          <button class="emoji-item" data-emoji="🤕">🤕</button>
+          <button class="emoji-item" data-emoji="🤑">🤑</button>
+          <button class="emoji-item" data-emoji="🤠">🤠</button>
+          <button class="emoji-item" data-emoji="😈">😈</button>
+          <button class="emoji-item" data-emoji="👿">👿</button>
+          <button class="emoji-item" data-emoji="👹">👹</button>
+          <button class="emoji-item" data-emoji="👺">👺</button>
+          <button class="emoji-item" data-emoji="🤡">🤡</button>
+          <button class="emoji-item" data-emoji="💩">💩</button>
+          <button class="emoji-item" data-emoji="👻">👻</button>
+          <button class="emoji-item" data-emoji="💀">💀</button>
+          <button class="emoji-item" data-emoji="☠️">☠️</button>
+          <button class="emoji-item" data-emoji="👽">👽</button>
+          <button class="emoji-item" data-emoji="👾">👾</button>
+          <button class="emoji-item" data-emoji="🤖">🤖</button>
+          <button class="emoji-item" data-emoji="🎃">🎃</button>
+          <button class="emoji-item" data-emoji="😺">😺</button>
+          <button class="emoji-item" data-emoji="😸">😸</button>
+          <button class="emoji-item" data-emoji="😹">😹</button>
+          <button class="emoji-item" data-emoji="😻">😻</button>
+          <button class="emoji-item" data-emoji="😼">😼</button>
+          <button class="emoji-item" data-emoji="😽">😽</button>
+          <button class="emoji-item" data-emoji="🙀">🙀</button>
+          <button class="emoji-item" data-emoji="😿">😿</button>
+          <button class="emoji-item" data-emoji="😾">😾</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Settings</h2>
+      <button class="close-btn" id="closeBtn">✕</button>
+    </div>
+    
+    <div class="sidebar-content">
+      <!-- Profile Settings -->
+      <div class="sidebar-section">
+        <h3>👤 Profile Settings</h3>
+        <div class="profile-photo-section">
+          <div class="profile-photo-preview">
+            <img id="profilePhotoPreview" src="" alt="Profile Photo">
+            <label for="profilePhotoInput" class="photo-upload-btn">📷 Change Photo</label>
+            <input type="file" id="profilePhotoInput" accept="image/*" style="display: none;">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="usernameInput" placeholder="Enter username">
+          <button class="save-btn" id="saveUsernameBtn">Save</button>
+        </div>
+        <div class="input-group">
+          <label>Bio / Status Message</label>
+          <input type="text" id="bioInput" placeholder="Enter your bio..." maxlength="100">
+          <button class="save-btn" id="saveBioBtn">Save</button>
+        </div>
+        <div class="user-id-display">
+          <small>Your ID: <span id="userIdDisplay"></span></small>
+        </div>
+      </div>
+
+      <!-- Theme Settings -->
+      <div class="sidebar-section">
+        <h3>🎨 Theme</h3>
+        <div class="theme-controls">
+          <label class="toggle-switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+            <span class="toggle-label">Dark Mode</span>
+          </label>
+          <div class="theme-presets">
+            <label>Presets</label>
+            <div class="preset-buttons">
+              <button class="preset-btn" data-preset="default">Default</button>
+              <button class="preset-btn" data-preset="red-orange">Red+Orange</button>
+              <button class="preset-btn" data-preset="blue-white">Blue+White</button>
+              <button class="preset-btn" data-preset="green-lightgreen">Green+LightGreen</button>
+              <button class="preset-btn" data-preset="pink-purple">Pink+Purple</button>
+              <button class="preset-btn" data-preset="neon">Neon</button>
+            </div>
+          </div>
+          <div class="gradient-picker">
+            <label>Custom Gradient</label>
+            <input type="color" id="gradientColor1" value="#667eea">
+            <input type="color" id="gradientColor2" value="#764ba2">
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Users -->
+      <div class="sidebar-section">
+        <h3>👥 Active Users</h3>
+        <div class="user-stats">
+          <div class="stat-item">
+            <span class="stat-label">Online:</span>
+            <span class="stat-value" id="onlineCount">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Total Users:</span>
+            <span class="stat-value" id="totalUsersCount">0</span>
+          </div>
+        </div>
+        <div class="active-users-list" id="activeUsersList">
+          <p class="loading">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Reaction Popup -->
+  <div class="reaction-popup" id="reactionPopup">
+    <div class="reaction-options">
+      <button class="reaction-option" data-reaction="❤️">❤️</button>
+      <button class="reaction-option" data-reaction="😂">😂</button>
+      <button class="reaction-option" data-reaction="👍">👍</button>
+      <button class="reaction-option" data-reaction="😢">😢</button>
+      <button class="reaction-option" data-reaction="🔥">🔥</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-storage.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBrJpNPUJQJVX1QFPEaVsWEiT_m5gtuGt4",
+      authDomain: "global-chat-11552.firebaseapp.com",
+      projectId: "global-chat-11552",
+      storageBucket: "global-chat-11552.firebasestorage.app",
+      messagingSenderId: "352180849177",
+      appId: "1:352180849177:web:e8fdefb0fe8f455d0c7888"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Initialize Firebase Storage
+    const storage = getStorage(app);
+
+    // Make Firebase available globally
+    window.firebaseApp = app;
+    window.db = db;
+    window.storage = storage;
+    window.firebaseFunctions = {
+      collection,
+      addDoc,
+      query,
+      orderBy,
+      onSnapshot,
+      doc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp,
+      setDoc,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
